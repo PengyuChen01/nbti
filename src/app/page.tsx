@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { typeGroups, personalityTypes } from '@/data/types';
 
 const traits = [
   { icon: '🧠', label: 'Mind', desc: 'Introvert vs Extravert' },
@@ -69,6 +70,69 @@ export default function Home() {
               <div className="text-sm text-white/50">{stat.label}</div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Type Groups Section */}
+      <div className="px-4 pb-24 max-w-5xl mx-auto">
+        <div className="mb-12 text-center">
+          <h2 className="text-3xl font-bold text-white mb-3">The 16 NBTI Types</h2>
+          <p className="text-white/50 text-base max-w-lg mx-auto">
+            All 16 types fall into four groups, each defined by a shared way of engaging with the world.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+          {(Object.entries(typeGroups) as [keyof typeof typeGroups, typeof typeGroups[keyof typeof typeGroups]][]).map(([groupKey, group]) => (
+            <div
+              key={groupKey}
+              className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden"
+            >
+              {/* Group Header */}
+              <div className={`bg-gradient-to-r ${group.color} p-5`}>
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{group.emoji}</span>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">{group.label}</h3>
+                    <p className="text-sm text-white/75">{group.description}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Type Mini Cards */}
+              <div className="grid grid-cols-2 gap-3 p-4">
+                {group.types.map((typeCode) => {
+                  const t = personalityTypes[typeCode];
+                  return (
+                    <Link
+                      key={typeCode}
+                      href={`/result/${typeCode.toLowerCase()}`}
+                      className={`group rounded-2xl border ${group.borderColor} ${group.bgColor} p-4 transition-all duration-200 hover:scale-[1.03] hover:border-opacity-60`}
+                    >
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-lg">{t.emoji}</span>
+                        <span className={`text-sm font-black tracking-widest ${group.textColor}`}>
+                          {typeCode}
+                        </span>
+                      </div>
+                      <div className="text-xs text-white/60 font-medium">{t.title}</div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-12 text-center">
+          <p className="text-white/40 text-sm mb-4">Not sure which one you are?</p>
+          <Link
+            href="/quiz"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-8 py-3 text-sm font-medium text-white/80 transition-all hover:border-white/40 hover:text-white hover:bg-white/5"
+          >
+            Take the NBTI Test →
+          </Link>
         </div>
       </div>
     </main>
