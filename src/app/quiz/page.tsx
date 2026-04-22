@@ -43,7 +43,6 @@ export default function QuizPage() {
   const [animating, setAnimating] = useState(false);
 
   const question = questions[currentIndex];
-  const progress = ((currentIndex) / questions.length) * 100;
   const progressFill = ((currentIndex + (selected ? 1 : 0)) / questions.length) * 100;
   const isLast = currentIndex === questions.length - 1;
 
